@@ -1,0 +1,32 @@
+{
+  "name": "cpi-defect-predictor",
+  "displayName": "CPI Defect Predictor",
+  "publisher": "you",
+  "version": "0.0.1",
+  "engines": { "vscode": "^1.90.0" },
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [{ "command": "cpi.explainScore", "title": "CPI: Explain Risk Score" }],
+    "configuration": {
+      "type": "object",
+      "title": "CPI Defect Predictor",
+      "properties": {
+        "cpi.threshold": { "type": "number", "default": 0.65, "description": "Risk threshold (0-1)" }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js",
+    "watch": "esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js --watch"
+  },
+  "dependencies": {
+    "axios": "^1.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.21.0",
+    "typescript": "^5.4.0"
+  }
+}
